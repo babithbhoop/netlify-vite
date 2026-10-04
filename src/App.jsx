@@ -716,6 +716,46 @@ function TopicsVisual() {
   );
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// CLOSING SLIDE: My wife had a point. Anthropic consults a Vedanta monk (Oct 2026).
+// ─────────────────────────────────────────────────────────────────────────────
+function ClosingVisual() {
+  const sources = [
+    ["India Weekly", "https://www.indiaweekly.biz/anthropic-invited-a-hindu-monk-to-help-claude-think-about-morality-heres-why/"],
+    ["Storyboard18", "https://www.storyboard18.com/amp/digital/anthropic-brings-vedanta-monk-theologians-and-mental-health-experts-together-to-shape-claudes-ai-ethics-ws-l-111847.htm"],
+  ];
+  return (
+    <div style={{ width: "100%", marginTop: 6, flex: 1, display: "flex", flexDirection: "column", gap: 10, minHeight: 0 }}>
+      <div style={{ flex: 1, display: "flex", gap: 10, minHeight: 0 }}>
+        <div style={{ width: "42%", position: "relative", borderRadius: 14, overflow: "hidden", border: "1px solid #b4530960", background: "#1a120d" }}>
+          <img src="/parable/act1-boon.jpg" alt="Shiva grants Bhasmasura the boon" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "28px 12px 10px", background: "linear-gradient(to top, rgba(8,5,3,0.92), rgba(8,5,3,0))" }}>
+            <div style={{ fontSize: 9, fontWeight: 900, letterSpacing: 1.5, color: "#fbbf24", fontFamily: "'DM Mono', monospace" }}>THE PURANAS</div>
+            <div style={{ fontSize: 12, color: "#f5f0e8", fontFamily: "'Playfair Display', serif", lineHeight: 1.4 }}>Power granted too easily. A giver who couldn't take it back.</div>
+          </div>
+        </div>
+        <div style={{ flex: 1, borderRadius: 14, border: "1px solid #2563EB60", background: "linear-gradient(160deg,#0b1430 0%,#07080f 100%)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ fontSize: 9, fontWeight: 900, letterSpacing: 1.5, color: "#60a5fa", fontFamily: "'DM Mono', monospace" }}>THIS WEEK · OCTOBER 2026</div>
+          <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, fontWeight: 800, color: "#f8fafc", lineHeight: 1.25 }}>The company behind Claude asked a Vedanta monk how its AI should think about right and wrong.</div>
+          <div style={{ fontSize: 12, color: "#cbd5e1", lineHeight: 1.55 }}>Swami Sarvapriyananda, head of the Vedanta Society of New York, says Anthropic flew him to its San Francisco headquarters to discuss AI ethics and how Claude is trained. Theologians from other faiths and mental health professionals were in the room too.</div>
+          <div style={{ fontSize: 10, color: "#64748b", lineHeight: 1.5, fontStyle: "italic" }}>One voice among several traditions. Reporting notes it doesn't mean Claude was given a Hindu moral framework.</div>
+          <div style={{ marginTop: "auto", display: "flex", gap: 6, flexWrap: "wrap" }}>
+            {sources.map(([n, u]) => (
+              <a key={n} href={u} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 10, fontWeight: 700, color: "#93c5fd", textDecoration: "none", border: "1px solid #2563EB40", borderRadius: 999, padding: "3px 9px" }}>
+                <Icons.ExternalLink s={10} c="#93c5fd" /> {n}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div style={{ borderRadius: 14, border: "1px solid #fbbf2450", background: "linear-gradient(90deg,#fbbf2412,#2563EB12)", padding: "12px 16px", textAlign: "center" }}>
+        <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 21, fontWeight: 800, color: "#fef3c7", lineHeight: 1.3 }}>For some of the answers about our future, we may need to look into our past.</div>
+        <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4 }}>Thank you. Ask the Mentor stays open, and this app stays live.</div>
+      </div>
+    </div>
+  );
+}
+
 function Slide1Visual() {
   const { articles, live, fetchedAt } = useWeeklyNews();
 
@@ -2174,7 +2214,7 @@ function Slide20Visual() {
 // SLIDES DATA
 // ─────────────────────────────────────────────────────────────────────────────
 // Live-run timings for the 45-minute content run (plus 15 min Q&A). null = self-paced slide.
-const SLIDE_MINUTES = [3,3,3,1,1,3,3,2,2,2,null,4,3,null,3,3,2,1,2,null,2,null,null,null,2,15];
+const SLIDE_MINUTES = [3,3,3,1,1,3,3,2,2,2,null,4,3,null,3,3,2,1,2,null,2,null,null,null,2,13,2];
 
 const slides = [
   { id:0, phase:1, phaseLabel:"Welcome", title:"Welcome. Here's How Today Works.", subtitle:"Who I am, how this app works, and how to ask a question without waiting until the end.", accent:"#2563EB", visual:"slide0",
@@ -2229,6 +2269,8 @@ const slides = [
     notes:{ core:"End with silence. Read the oath. Give the room 60 seconds of actual quiet. This session covered regulatory frameworks, technical tools, governance maturity models, and hands-on exercises. But none of it matters if engineers leave and go back to shipping systems they cannot explain, with data they cannot trace, owned by nobody. The oath is not performative. It is a reminder that every decision has a human on the other end of it.", hook:"", interaction:"" }},
   { id:21, phase:3, phaseLabel:"Q&A", title:"What You Asked", subtitle:"Your questions, grouped into the topics we'll discuss. Questions and names stay private.", accent:"#2563EB", visual:"slide21",
     notes:{ core:"Public slide. Themes are computed in the database and only theme, count and slide numbers come back. Pick a topic card, press Copy topic, paste into Claude for a teleprompter answer. Full questions are in Supabase, table masterclass_questions.", hook:"", interaction:"" }},
+  { id:22, phase:3, phaseLabel:"Closing", title:"My Wife Had a Point", subtitle:"Some of the oldest questions about power already have answers.", accent:"#fbbf24", visual:"slide22",
+    notes:{ core:"Bookend to the Bhasmasura opening. Swami Sarvapriyananda says Anthropic flew him to its San Francisco HQ to discuss AI ethics and training Claude, alongside theologians of other faiths and mental health professionals. Surfaced from his June 2026 Unity of Dallas talk; reported Oct 2026 by India Weekly and Storyboard18. Not a Hindu moral framework for Claude.", hook:"", interaction:"" }},
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2358,6 +2400,7 @@ function SlideVisual({ type }) {
   const map = {
     slide0: <WelcomeVisual />,
     slide21: <TopicsVisual />,
+    slide22: <ClosingVisual />,
     slide1: <Slide1Visual />,
     slide1a: <ParableVisual />,
     slide1b: <RevealVisual />,
