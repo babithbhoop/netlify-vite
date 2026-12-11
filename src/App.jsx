@@ -1612,8 +1612,8 @@ function Slide7Visual() {
         ["Counterfactual", "Minimum-change explanations", "Answers: What is the smallest change to this input that would flip the output? E.g. 'If your income were Rs 500 higher, loan approved.'", "Most legally actionable. Directly answers 'What must I do to get a different outcome?'", "May not reflect causal reality. Can expose model to gaming.", 76, "#059669", "Use for: Customer dispute responses, DPDP Act right-to-explanation compliance"],
       ].map(([n, full, how, pro, con, bar, c, usecase], i) => (
         <div key={i} style={{ borderRadius: 10, padding: 10, border: "1px solid #e2e8f0", background: "#f8fafc", display: "flex", gap: 10, flex: 1 }}>
-          <div style={{ width: 70, flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 }}>
-            <div style={{ fontSize: 18, fontWeight: 900, color: c }}>{n}</div>
+          <div style={{ width: 96, flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 }}>
+            <div style={{ fontSize: n.length > 8 ? 14 : 18, fontWeight: 900, color: c }}>{n}</div>
             <div style={{ width: "100%", background: "#e2e8f0", borderRadius: 9999, height: 6 }}>
               <div style={{ width: `${bar}%`, height: 6, borderRadius: 9999, background: c }} />
             </div>
@@ -2806,6 +2806,7 @@ export default function PresentationViewer() {
 
   const slide = slides[current];
   const isActivity = !!slide.activity;
+  const isSelfPaced = SLIDE_MINUTES[current] == null;
   const borderColor = isActivity ? "#EA580C" : slide.accent;
   const phaseColor = phaseColors[slide.phase] || "#2563EB";
 
@@ -2845,7 +2846,10 @@ export default function PresentationViewer() {
         <div style={{ height: "100%", display: "flex", flexDirection: "column", padding: "20px 26px", boxSizing: "border-box", overflow: "hidden" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4, flexShrink: 0 }}>
             <span style={{ fontSize: 11, fontWeight: 900, textTransform: "uppercase", letterSpacing: 2, padding: "2px 7px", borderRadius: 4, color: phaseColor, background: `${phaseColor}15`, border: `1px solid ${phaseColor}30` }}>{slide.phaseLabel}</span>
-            {isActivity && <span style={{ fontSize: 11, fontWeight: 900, textTransform: "uppercase", letterSpacing: 2, color: "#c2410c", background: "#ffedd5", padding: "2px 7px", borderRadius: 4, border: "1px solid #fdba74" }}>Workshop Activity</span>}
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              {isActivity && <span style={{ fontSize: 11, fontWeight: 900, textTransform: "uppercase", letterSpacing: 2, color: "#c2410c", background: "#ffedd5", padding: "2px 7px", borderRadius: 4, border: "1px solid #fdba74" }}>Workshop Activity</span>}
+              {isSelfPaced && <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: 1.5, color: "#ffffff", background: "#7c3aed", padding: "4px 11px", borderRadius: 999, boxShadow: "0 2px 6px rgba(124,58,237,0.35)", transform: "rotate(-2deg)" }}><span style={{ width: 7, height: 7, borderRadius: 999, background: "#fde047" }} />Self-paced · explore after class</span>}
+            </div>
           </div>
           <h1 style={{ margin: "0 0 1px 0", fontFamily: "'Playfair Display', serif", fontWeight: 800, letterSpacing: "-0.01em", lineHeight: 1.1, fontSize: 30, color: isActivity ? "#c2410c" : "#0b1220", flexShrink: 0 }}>{slide.title}</h1>
           <p style={{ margin: "4px 0 0", fontSize: 14, fontWeight: 500, color: isActivity ? "#c2410c" : "#475569", flexShrink: 0 }}>{slide.subtitle}</p>
