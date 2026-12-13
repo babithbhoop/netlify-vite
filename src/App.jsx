@@ -696,7 +696,9 @@ function AskMentorModal({ slideIndex, slideTotal, slide, onClose }) {
     setStatus("sending"); setErr("");
     try { localStorage.setItem(ASK_PROFILE_KEY, JSON.stringify({ name: name.trim(), email: email.trim() })); } catch {}
     try {
+      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 15000);
       const res = await fetch(ASK_ENDPOINT, {
+        signal: ctl.signal,
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: ASK_KEY, Prefer: "return=minimal" },
         body: JSON.stringify({
@@ -710,6 +712,7 @@ function AskMentorModal({ slideIndex, slideTotal, slide, onClose }) {
           message: message.trim().slice(0, 4000),
         }),
       });
+      clearTimeout(timer);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus("sent"); setMessage("");
     } catch (e) {
@@ -799,7 +802,7 @@ function WelcomeVisual() {
   return (
     <div style={{ width: "100%", marginTop: 6, flex: 1, display: "flex", gap: 12, minHeight: 0 }}>
       <div style={{ width: "34%", borderRadius: 14, border: "1px solid #dbeafe", background: "linear-gradient(180deg,#eef2ff 0%,#ffffff 100%)", padding: 14, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, textAlign: "center" }}>
-        <img src="/mentor-photo.jpg" alt="Babith Bhoopalan" style={{ width: "46%", aspectRatio: "1/1", borderRadius: "50%", objectFit: "cover", border: "2px solid #2563EB", boxShadow: "0 0 24px #2563EB55" }} />
+        <img src="/mentor-photo-v2.jpg" alt="Babith Bhoopalan" style={{ width: "46%", aspectRatio: "1/1", borderRadius: "50%", objectFit: "cover", border: "2px solid #2563EB", boxShadow: "0 0 24px #2563EB55" }} />
         <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 19, fontWeight: 800, color: "#0b1220", lineHeight: 1.1 }}>Babith Bhoopalan</div>
         <div style={{ fontSize: 11, color: "#1d4ed8", fontWeight: 600 }}>Founder, Quantumleap Insights</div>
         <div style={{ fontSize: 12, color: "#475569", lineHeight: 1.5 }}>18 years at Microsoft · Azure, Windows, enterprise AI<br />AI strategy, ethics and governance advisor</div>
@@ -995,6 +998,15 @@ const TOPICS = {
   other:      { c: "#334155", title: "Your wider questions about AI", covers: "Bigger-picture questions about where AI is heading and what it means for work, learning and society." },
 };
 
+const DEFAULT_QUESTIONS = [
+  ["governance", "If my organisation has no AI controls and no ethics team, what can I do as an individual?"],
+  ["security", "Can an AI agent still be manipulated even when its guardrails are well written?"],
+  ["startup", "Don't too many guardrails make AI slower and less useful? How do I find the balance?"],
+  ["law", "We're an Indian company. When does the EU AI Act actually apply to us, and what does DPDP expect?"],
+  ["bias", "How do I check a model for bias when I didn't build it and can't see inside it?"],
+  ["careers", "How can someone without a technical background build a career in AI governance?"],
+];
+
 function TopicsVisual() {
   const [rows, setRows] = useState(null);
   const [err, setErr] = useState(false);
@@ -1024,7 +1036,25 @@ function TopicsVisual() {
         <span style={{ fontSize: 12, color: "#334155", flex: 1 }}>{totalQ === 1 ? "question" : "questions"} so far, grouped into {topics.length} {topics.length === 1 ? "topic" : "topics"}{fb ? `, plus ${fb.n} ${fb.n === 1 ? "piece" : "pieces"} of feedback` : ""}. <span style={{ color: "#64748b" }}>Individual questions and names stay private. Updates every 20 seconds.</span></span>
         <button onClick={load} style={{ padding: "4px 10px", borderRadius: 999, border: "1px solid #2563EB", background: "transparent", color: "#1d4ed8", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Refresh</button>
       </div>
-      {err && !rows ? (
+      {(err && !rows) || (rows && topics.length === 0) ? (
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8, minHeight: 0 }}>
+          <div style={{ fontSize: 12, color: "#64748b" }}>While your questions come in, here are the questions students ask most often.</div>
+          <div style={{ flex: 1, overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: 8, alignContent: "start" }}>
+            {DEFAULT_QUESTIONS.map(([theme, q], i) => {
+              const t = TOPICS[theme];
+              return (
+                <div key={i} style={{ borderRadius: 12, border: `1px solid ${t.c}55`, background: `${t.c}0d`, padding: "11px 12px", display: "flex", flexDirection: "column", gap: 7 }}>
+                  <span style={{ fontSize: 11, fontWeight: 900, letterSpacing: 1, color: t.c, fontFamily: "'DM Mono', monospace" }}>COMMON QUESTION {i + 1}</span>
+                  <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 16, fontWeight: 800, color: "#0b1220", lineHeight: 1.3, flex: 1 }}>{q}</div>
+                  <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                    <button onClick={async () => { try { await navigator.clipboard.writeText(`Q&A question: ${q}\nTopic: ${t.title}`); setCopied("d" + i); setTimeout(() => setCopied(null), 1500); } catch {} }} style={{ padding: "3px 8px", borderRadius: 6, border: "1px solid #cbd5e1", background: "transparent", color: copied === "d" + i ? "#15803d" : "#475569", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>{copied === "d" + i ? "Copied" : "Copy question"}</button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ) : err && !rows ? (
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "#b91c1c", fontSize: 13, border: "1px dashed #fecaca", borderRadius: 12 }}>Couldn't load the topics. Check the connection and press Refresh.</div>
       ) : topics.length === 0 ? (
         <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, color: "#64748b", fontSize: 13, border: "1px dashed #e2e8f0", borderRadius: 12, textAlign: "center", padding: 20 }}>
