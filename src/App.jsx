@@ -794,7 +794,7 @@ function WelcomeVisual() {
     { icon: Icons.Globe, c: "#1d4ed8", t: "A live app, not a deck", d: "News updates on its own. Simulations run real maths. Every link goes to the original source." },
     { icon: Icons.RefreshCw, c: "#6d28d9", t: "Come back any time", d: "It stays live after today. Purple self-paced slides are built for you to explore later." },
     { icon: Icons.Activity, c: "#b45309", t: "45 minutes, then 15 for questions", d: "No stopping midway. Half a picture of this subject is worse than none." },
-    { icon: Icons.Users, c: "#059669", t: "Ask on any slide", d: "Click Ask the Mentor, bottom right. Your question is saved with the slide you were on." },
+    { icon: Icons.Users, c: "#059669", t: "Ask on any slide", d: "Click Ask the Mentor at the bottom of the screen. Your question is saved with the slide you were on." },
   ];
   return (
     <div style={{ width: "100%", marginTop: 6, flex: 1, display: "flex", gap: 12, minHeight: 0 }}>
@@ -1029,7 +1029,7 @@ function TopicsVisual() {
       ) : topics.length === 0 ? (
         <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, color: "#64748b", fontSize: 13, border: "1px dashed #e2e8f0", borderRadius: 12, textAlign: "center", padding: 20 }}>
           <span>{rows ? "No questions yet." : "Loading..."}</span>
-          <span style={{ fontSize: 11 }}>Click Ask the Mentor, bottom right, and your question will help shape what we discuss.</span>
+          <span style={{ fontSize: 11 }}>Click Ask the Mentor at the bottom of the screen, and your question will help shape what we discuss.</span>
         </div>
       ) : (
         <div style={{ flex: 1, overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: 8, alignContent: "start" }}>
