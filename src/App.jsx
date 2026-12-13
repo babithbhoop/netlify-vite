@@ -2507,6 +2507,25 @@ function useCanvasScale() {
   return scale;
 }
 
+// Links back to the 6 Dec 2026 trust and safety session this cohort had
+const BRIDGE_6DEC = {
+  "0": "Part two of your safety track",
+  "1b": "The 30x cost of late safety",
+  "1d": "Brakes let you drive faster",
+  "2": "The acts you already met",
+  "3": "The airline chatbot case",
+  "4": "1x, 6x, 30x",
+  "5": "Trust as a moat",
+  "6": "PII masking",
+  "9": "Why masking isn't enough",
+  "11": "The hidden-text resume",
+  "11c": "Blast radius",
+  "11d": "Least privilege, human approval",
+  "11b": "Layered defence",
+  "14": "Your prompt exercise",
+  "20": "Guardrails, now with owners",
+};
+
 const slides = [
   { id:0, phase:1, phaseLabel:"Welcome", title:"Welcome. Here's How Today Works.", subtitle:"Who I am, how this app works, and how to ask a question without waiting until the end.", accent:"#2563EB", visual:"slide0",
     notes:{ core:"Introduce yourself briefly, then the format: live app not a deck, stays live after today, purple self-paced slides, 45 minutes then 15 for questions, no stopping midway, Ask the Mentor button on every slide saves the question against the slide.", hook:"", interaction:"Put this link in the chat and bookmark it now: iit-patna-ai-ethics.netlify.app" }},
@@ -2807,6 +2826,7 @@ export default function PresentationViewer() {
   const slide = slides[current];
   const isActivity = !!slide.activity;
   const isSelfPaced = SLIDE_MINUTES[current] == null;
+  const bridge = BRIDGE_6DEC[String(slide.id)];
   const borderColor = isActivity ? "#EA580C" : slide.accent;
   const phaseColor = phaseColors[slide.phase] || "#2563EB";
 
@@ -2847,6 +2867,7 @@ export default function PresentationViewer() {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4, flexShrink: 0 }}>
             <span style={{ fontSize: 11, fontWeight: 900, textTransform: "uppercase", letterSpacing: 2, padding: "2px 7px", borderRadius: 4, color: phaseColor, background: `${phaseColor}15`, border: `1px solid ${phaseColor}30` }}>{slide.phaseLabel}</span>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              {bridge && <span title="Connects to the 6 Dec trust and safety session" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 700, color: "#0f766e", background: "#ccfbf1", border: "1px solid #5eead4", padding: "3px 10px", borderRadius: 999 }}><span style={{ fontFamily: "'DM Mono', monospace", fontWeight: 800, letterSpacing: 1, fontSize: 11 }}>BUILDS ON 6 DEC</span><span style={{ opacity: 0.5 }}>·</span>{bridge}</span>}
               {isActivity && <span style={{ fontSize: 11, fontWeight: 900, textTransform: "uppercase", letterSpacing: 2, color: "#c2410c", background: "#ffedd5", padding: "2px 7px", borderRadius: 4, border: "1px solid #fdba74" }}>Workshop Activity</span>}
               {isSelfPaced && <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: 1.5, color: "#ffffff", background: "#7c3aed", padding: "4px 11px", borderRadius: 999, boxShadow: "0 2px 6px rgba(124,58,237,0.35)", transform: "rotate(-2deg)" }}><span style={{ width: 7, height: 7, borderRadius: 999, background: "#fde047" }} />Self-paced · explore after class</span>}
             </div>
